@@ -20,7 +20,8 @@ import shutil
 # =====================================================================
 # CONFIGURATION
 # =====================================================================
-ROOT_PATH = r"D:\__SHARED__\AIRA_FDA_SET_2_LIVE\AIRA_SET_2\LPI"
+# ROOT_PATH = r"D:\__SHARED__\AIRA_FDA_SET_2_LIVE\AIRA_SET_2\LPI"
+ROOT_PATH = r"K:\AIRA_FDA_Models\DATA\batch_storage_issue_cases"
 PREFIX = "AIRA_"     # all renamed files will start with this
 DRY_RUN = False       # set True to preview without renaming
 

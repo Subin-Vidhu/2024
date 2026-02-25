@@ -27,7 +27,8 @@ warnings.filterwarnings('ignore')
 
 # Root folder containing case subfolders
 # ROOT_PATH = r"K:/AIRA_FDA_Models/DATA/batch_storage"
-ROOT_PATH = r"g:\ARAMIS_RENAL_FULL_DATASET_W_FDA_AND_UROKUL\ARAMIS_RENAL_FULL_DATASET"
+ROOT_PATH = r"K:/AIRA_FDA_Models/DATA/batch_storage_issue_cases"
+# ROOT_PATH = r"g:\ARAMIS_RENAL_FULL_DATASET_W_FDA_AND_UROKUL\ARAMIS_RENAL_FULL_DATASET"
 
 # File renaming configuration
 RENAME_CONFIG = {

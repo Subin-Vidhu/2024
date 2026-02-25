@@ -24,20 +24,21 @@ from pathlib import Path
 # Input folder containing NIfTI files
 # INPUT_FOLDER = r"d:\__SHARED__\AIRA_FDA_SET_2_LIVE"
 # INPUT_FOLDER = r"K:\AIRA_FDA_Models\DATA\batch_storage"
-INPUT_FOLDER = r"g:\ARAMIS_RENAL_FULL_DATASET_W_FDA_AND_UROKUL\ARAMIS_RENAL_FULL_DATASET"
+INPUT_FOLDER = r"K:\AIRA_FDA_Models\DATA\batch_storage_issue_cases"
+# INPUT_FOLDER = r"g:\ARAMIS_RENAL_FULL_DATASET_W_FDA_AND_UROKUL\ARAMIS_RENAL_FULL_DATASET"
 
 # File pattern to match - looks for files with specific name pattern
 # Examples: "aira_mask_processed.nii", "aira_mask_processed.nii.gz", "*_mask.nii", "case_*.nii"
 # FILE_PATTERN = "aira_mask_processed.nii"
-# FILE_PATTERN = "mask_model_checkpoint_664_0.6738_processed.nii"
+FILE_PATTERN = "mask_model_checkpoint_664_0.6738_processed.nii"
 # FILE_PATTERN = "img.nii" # img -> LAS, mask -> LPS
-FILE_PATTERN = "mask.nii" # img -> LAS, mask -> LPS
+# FILE_PATTERN = "mask.nii" # img -> LAS, mask -> LPS
 
 # Target orientation (standard medical imaging orientations)
 # Common options: "RAS", "LPI", "LPS", "RPI", "ASL", etc.
 # R=Right, L=Left, A=Anterior, P=Posterior, S=Superior, I=Inferior
 # TARGET_ORIENTATION = "LAS"
-TARGET_ORIENTATION = "LPS"
+TARGET_ORIENTATION = "LPI"
 
 # Search recursively in subfolders?
 RECURSIVE_SEARCH = True  # Changed to True to search in subfolders like A-089(N195)/

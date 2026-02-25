@@ -69,7 +69,7 @@
 
 ---
 
-### Section B — N-prefix AIRA Cases (84 files)
+### Section B — N-prefix AIRA Cases (86 files)
 
 | # | AIRA File | GT Folder | GT01 File (exact) | GT02 File (exact) | Prefix Match | GT02 Naming |
 |---|-----------|-----------|-------------------|-------------------|--------------|-------------|
@@ -157,8 +157,11 @@
 | 82 | `AIRA_N-237.nii` | `237/` | `N-237-GT01.nii` | `N-237 GT02.nii` | N→N | ⚠️ Space (GT02) |
 | 83 | `AIRA_N-238.nii` | `238/` | `N-238-GT01.nii` | `N-238 GT02.nii` | N→N | ⚠️ Space (GT02) |
 | 84 | `AIRA_N-240.nii` | `240/` | `N-240-GT01.nii` | `N-240 GT02.nii` | N→N | ⚠️ Space (GT02) |
+| 85 | `AIRA_N-088.nii` *(new)* | `088/` | `N-088-GT01.nii` | `N-088-GT02.nii` | N→N | ✅ Clean |
+| 86 | `AIRA_N-090.nii` *(new)* | `090/` | `N-090-GT01.nii` | `N-090-GT02.nii` | N→N | ✅ Clean |
 
-> 🔀 = A separate `A-XXX/` folder also exists with a different patient under the same number (068–073, 085, 092).
+> 🔀 = A separate `A-XXX/` folder also exists with a different patient under the same number (068–073, 085, 092).  
+> **Rows 85–86 added 2026-02-25.** `AIRA_N-088.nii` and `AIRA_N-090.nii` share GT folders `088/` and `090/` with the dual-labeled files `AIRA_A-088_N-191.nii` (Section A row 32) and `AIRA_A-090_N-207.nii` (Section A row 34).
 
 ---
 

@@ -31,7 +31,8 @@ warnings.filterwarnings('ignore')
 
 # Batch storage masks location
 # NEW_AIRA_PATH = r"G:\AIRA_Models_RESULTS\batch_storage"
-NEW_AIRA_PATH = r"K:/AIRA_FDA_Models/DATA/batch_storage"
+# NEW_AIRA_PATH = r"K:/AIRA_FDA_Models/DATA/batch_storage"
+NEW_AIRA_PATH = r"K:\AIRA_FDA_Models\DATA\batch_storage_issue_cases"
 
 # Ground truth reference (optional - set to None if not available)
 # If None, will use default LPI orientation

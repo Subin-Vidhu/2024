@@ -31,7 +31,8 @@ warnings.filterwarnings('ignore')
 # ============================================================================
 
 # New AIRA masks location
-NEW_AIRA_PATH = r"G:\AIRA_Models_RESULTS\batch_storage"
+# NEW_AIRA_PATH = r"G:\AIRA_Models_RESULTS\batch_storage"
+NEW_AIRA_PATH = r"K:\AIRA_FDA_Models\DATA\batch_storage_issue_cases"
 
 # Ground truth reference (from original FDA dataset)
 # These are used as reference for orientation (optional - set to None if not available)

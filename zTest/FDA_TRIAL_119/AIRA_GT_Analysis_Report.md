@@ -11,9 +11,9 @@
 
 ### ✅ **Excellent News: 100% Data Coverage Achieved!**
 
-- **Total AIRA Files:** 119 cases
+- **Total AIRA Files:** 121 cases (119 original + 2 new: AIRA_N-088.nii, AIRA_N-090.nii)
 - **Total GT Folders:** 119 cases  
-- **Coverage Rate:** 100% (119/119)
+- **Coverage Rate:** 100% (121/119 AIRA to GT — 2 AIRA files share GT folders with dual-labeled counterparts)
 - **Missing Cases:** 0
 - **Orphaned GT Folders:** 0
 
@@ -33,9 +33,10 @@ While all cases are present, there are **17 cases** with naming inconsistencies 
 - Dual-labeled cases: `AIRA_A-088_N-191.nii`, `AIRA_A-090_N-207.nii`
 
 **Case Types:**
-- **A-prefix cases:** 30 files (A-003 to A-092)
-- **N-prefix cases:** 87 files (N-001 to N-240)  
+- **A-prefix cases:** 35 files (A-003 to A-092)
+- **N-prefix cases:** 86 files (N-001 to N-240, includes new N-088 and N-090)
 - **Dual-labeled:** 2 files (A-088_N-191, A-090_N-207)
+- **New standalone files (2026-02-25):** `AIRA_N-088.nii`, `AIRA_N-090.nii`
 
 ### Ground Truth Directory  
 **Location:** `C:\Users\Subin-PC\Downloads\Telegram Desktop\Aramis Truther Masks\Aramis Truther Masks`
@@ -114,6 +115,14 @@ These AIRA files reference multiple case IDs:
 ```
 AIRA_A-088_N-191.nii → 088/ → N-088-GT01.nii, N-088-GT02.nii
 AIRA_A-090_N-207.nii → 090/ → N-090-GT01.nii, N-090-GT02.nii
+```
+
+### 🆕 **New Standalone Files (Added 2026-02-25)**
+
+Standalone N-prefix files that resolve to the same GT folders via the numeric folder lookup:
+```
+AIRA_N-088.nii → 088/ → N-088-GT01.nii, N-088-GT02.nii  (same GT folder as A-088_N-191)
+AIRA_N-090.nii → 090/ → N-090-GT01.nii, N-090-GT02.nii  (same GT folder as A-090_N-207)
 ```
 
 ---
@@ -199,4 +208,4 @@ ADDITIONAL_FALLBACKS = {
 
 ---
 
-*This report analyzed 119 AIRA mask files and 119 GT folder structures to ensure complete coverage for FDA Trial 119 validation analysis.*
+*This report analyzed 121 AIRA mask files (119 original + 2 added 2026-02-25: AIRA_N-088.nii, AIRA_N-090.nii) and 119 GT folder structures to ensure complete coverage for FDA Trial 119 validation analysis.*

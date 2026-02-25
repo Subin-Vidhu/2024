@@ -18,7 +18,7 @@ AIRA Masks:
         ...
 
 Ground Truth:
-    J:\FDA_GROUND_TRUTH_TRIAL_119\Aramis Truther Masks\Aramis Truther Masks\
+    C:\\Users\\Subin-PC\\Downloads\\Telegram Desktop\\Aramis Truther Masks\\Aramis Truther Masks\\
         001\
             N-001-GT01.nii
             N-001-GT02.nii
@@ -29,7 +29,7 @@ Ground Truth:
 
 SPECIAL CASE HANDLING:
 ----------------------
-Dual-labeled AIRA files (A-088_N-191, A-089_N-195, A-090_N-207, A-092_N-210):
+Dual-labeled AIRA files (A-088_N-191, A-090_N-207) and new standalone N-088, N-090:
   1. Try to find GT files using A-prefix first (A-088)
   2. If not found, try N-prefix (N-191)
   3. If neither found, use fallback N-088, N-089, N-090, N-092
@@ -76,7 +76,7 @@ from fda_utils import extract_case_from_filename
 AIRA_MASKS_DIR = r'K:\AIRA_FDA_Models\DATA\batch_storage\ARAMIS_RAS_LPI\ARAMIS_AIRA_Mask'
 
 # Ground Truth root directory
-GT_ROOT_DIR = r'J:\FDA_GROUND_TRUTH_TRIAL_119\Aramis Truther Masks\Aramis Truther Masks'
+GT_ROOT_DIR = r'C:\Users\Subin-PC\Downloads\Telegram Desktop\Aramis Truther Masks\Aramis Truther Masks'
 
 # Output directory for results
 OUTPUT_DIR = r'D:\2024\zTest\FDA_TRIAL_119\results\aira_vs_ground_truth'
@@ -92,12 +92,12 @@ MAX_CASES_TO_PROCESS = None  # Change to 5, 10, or any number for testing
 DEBUG_FILE_SEARCH = False
 
 # Special case mappings for dual-labeled files
-DUAL_LABEL_FALLBACKS = {
-    'A-088': 'N-088',
-    'A-089': 'N-089',
-    'A-090': 'N-090',
-    'A-092': 'N-092'
-}
+# NOTE: A-088 and A-090 do NOT need entries here.
+# find_gt_file() searches [case_id, case_num, N-###, A-###] in order.
+# For A-088 and A-090, the numeric folder (088/, 090/) is found at position [1]
+# (case_num = '088'/'090'), returning the N-088/N-090 GT files directly.
+# If a truly unresolvable dual-label case is added in future, add it here.
+DUAL_LABEL_FALLBACKS = {}
 
 # ============================================================================
 # CORE FUNCTIONS (from batch_compare_fda_ground_truth.py)
@@ -284,11 +284,14 @@ def find_gt_file(case_id, gt_root, gt_type='GT01'):
 def find_gt_files_with_fallback(aira_filename, gt_root):
     """
     Find GT01 and GT02 files for an AIRA case, handling dual-labeled cases.
-    
-    For dual-labeled cases (A-088_N-191):
-      1. Try A-prefix first (A-088)
-      2. Try N-prefix second (N-191)
-      3. Try fallback (N-088, N-089, N-090, N-092)
+
+    Lookup order inside find_gt_file():
+      1. case_id folder (e.g. 'A-088'  → not found)
+      2. case_num folder (e.g. '088'   → found: N-088-GT01/GT02 ✅)
+      3. N-### folder
+      4. A-### folder
+    This means A-088_N-191 and N-088 BOTH resolve via step 2 without fallback.
+    DUAL_LABEL_FALLBACKS is only reached if all 4 lookups above fail.
     
     Returns:
     --------

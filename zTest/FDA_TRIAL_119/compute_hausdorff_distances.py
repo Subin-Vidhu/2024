@@ -62,11 +62,12 @@ MAX_CASES_TO_PROCESS = None  # Set to 5, 10 for testing, None for all
 DEBUG_MODE = False
 
 # Special case mappings for dual-labeled files
-DUAL_LABEL_FALLBACKS = {
-    'A-088': 'N-088',
-    'A-089': 'N-089',
-    'A-090': 'N-090'
-}
+# NOTE: A-088 and A-090 do NOT need entries here.
+# find_gt_file() searches [case_id, case_num, N-###, A-###] in order.
+# For A-088 and A-090, the numeric folder (088/, 090/) is found at position [1]
+# (case_num = '088'/'090'), returning the N-088/N-090 GT files directly.
+# If a truly unresolvable dual-label case is added in future, add it here.
+DUAL_LABEL_FALLBACKS = {}
 
 # ============================================================================
 # HAUSDORFF DISTANCE FUNCTIONS
