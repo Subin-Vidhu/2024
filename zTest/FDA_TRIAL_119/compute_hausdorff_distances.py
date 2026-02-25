@@ -47,7 +47,7 @@ from fda_utils import extract_case_from_filename
 # ============================================================================
 
 # Ground Truth root directory
-GT_ROOT_DIR = r'J:\FDA_GROUND_TRUTH_TRIAL_119\Aramis Truther Masks\Aramis Truther Masks'
+GT_ROOT_DIR = r'C:\Users\Subin-PC\Downloads\Telegram Desktop\Aramis Truther Masks\Aramis Truther Masks'
 
 # AIRA masks directory
 AIRA_MASKS_DIR = r'K:\AIRA_FDA_Models\DATA\batch_storage\ARAMIS_RAS_LPI\ARAMIS_AIRA_Mask'
@@ -65,8 +65,7 @@ DEBUG_MODE = False
 DUAL_LABEL_FALLBACKS = {
     'A-088': 'N-088',
     'A-089': 'N-089',
-    'A-090': 'N-090',
-    'A-092': 'N-092'
+    'A-090': 'N-090'
 }
 
 # ============================================================================
@@ -658,9 +657,13 @@ def process_aira_vs_larger_gt(aira_files):
                 'GT_Selected': '',
                 'GT_File': '',
                 'AIRA_Volume_mm3': np.nan,
+                'AIRA_Volume_cm3': np.nan,
                 'GT01_Volume_mm3': np.nan,
+                'GT01_Volume_cm3': np.nan,
                 'GT02_Volume_mm3': np.nan,
+                'GT02_Volume_cm3': np.nan,
                 'Selected_GT_Volume_mm3': np.nan,
+                'Selected_GT_Volume_cm3': np.nan,
                 'HD_mm': np.nan,
                 'HD95_mm': np.nan,
                 'Message': error_msg
@@ -672,9 +675,13 @@ def process_aira_vs_larger_gt(aira_files):
                 'GT_Selected': '',
                 'GT_File': '',
                 'AIRA_Volume_mm3': np.nan,
+                'AIRA_Volume_cm3': np.nan,
                 'GT01_Volume_mm3': np.nan,
+                'GT01_Volume_cm3': np.nan,
                 'GT02_Volume_mm3': np.nan,
+                'GT02_Volume_cm3': np.nan,
                 'Selected_GT_Volume_mm3': np.nan,
+                'Selected_GT_Volume_cm3': np.nan,
                 'HD_mm': np.nan,
                 'HD95_mm': np.nan,
                 'Message': error_msg
@@ -708,9 +715,13 @@ def process_aira_vs_larger_gt(aira_files):
                     'GT_Selected': '',
                     'GT_File': '',
                     'AIRA_Volume_mm3': np.nan,
+                    'AIRA_Volume_cm3': np.nan,
                     'GT01_Volume_mm3': np.nan,
+                    'GT01_Volume_cm3': np.nan,
                     'GT02_Volume_mm3': np.nan,
+                    'GT02_Volume_cm3': np.nan,
                     'Selected_GT_Volume_mm3': np.nan,
+                    'Selected_GT_Volume_cm3': np.nan,
                     'HD_mm': np.nan,
                     'HD95_mm': np.nan,
                     'Message': error_msg
@@ -722,9 +733,13 @@ def process_aira_vs_larger_gt(aira_files):
                     'GT_Selected': '',
                     'GT_File': '',
                     'AIRA_Volume_mm3': np.nan,
+                    'AIRA_Volume_cm3': np.nan,
                     'GT01_Volume_mm3': np.nan,
+                    'GT01_Volume_cm3': np.nan,
                     'GT02_Volume_mm3': np.nan,
+                    'GT02_Volume_cm3': np.nan,
                     'Selected_GT_Volume_mm3': np.nan,
+                    'Selected_GT_Volume_cm3': np.nan,
                     'HD_mm': np.nan,
                     'HD95_mm': np.nan,
                     'Message': error_msg
@@ -780,9 +795,13 @@ def process_aira_vs_larger_gt(aira_files):
                 'GT_Selected': right_gt_selected,
                 'GT_File': right_gt_file,
                 'AIRA_Volume_mm3': aira_right_vol,
+                'AIRA_Volume_cm3': aira_right_vol / 1000.0,
                 'GT01_Volume_mm3': gt01_right_vol,
+                'GT01_Volume_cm3': gt01_right_vol / 1000.0,
                 'GT02_Volume_mm3': gt02_right_vol,
+                'GT02_Volume_cm3': gt02_right_vol / 1000.0,
                 'Selected_GT_Volume_mm3': gt01_right_vol if right_gt_selected == 'GT01' else gt02_right_vol,
+                'Selected_GT_Volume_cm3': (gt01_right_vol if right_gt_selected == 'GT01' else gt02_right_vol) / 1000.0,
                 'HD_mm': right_results['right_hd'],
                 'HD95_mm': right_results['right_hd95'],
                 'Message': right_results['right_msg']
@@ -796,9 +815,13 @@ def process_aira_vs_larger_gt(aira_files):
                 'GT_Selected': left_gt_selected,
                 'GT_File': left_gt_file,
                 'AIRA_Volume_mm3': aira_left_vol,
+                'AIRA_Volume_cm3': aira_left_vol / 1000.0,
                 'GT01_Volume_mm3': gt01_left_vol,
+                'GT01_Volume_cm3': gt01_left_vol / 1000.0,
                 'GT02_Volume_mm3': gt02_left_vol,
+                'GT02_Volume_cm3': gt02_left_vol / 1000.0,
                 'Selected_GT_Volume_mm3': gt01_left_vol if left_gt_selected == 'GT01' else gt02_left_vol,
+                'Selected_GT_Volume_cm3': (gt01_left_vol if left_gt_selected == 'GT01' else gt02_left_vol) / 1000.0,
                 'HD_mm': left_results['left_hd'],
                 'HD95_mm': left_results['left_hd95'],
                 'Message': left_results['left_msg']
@@ -817,9 +840,13 @@ def process_aira_vs_larger_gt(aira_files):
                 'GT_Selected': '',
                 'GT_File': '',
                 'AIRA_Volume_mm3': np.nan,
+                'AIRA_Volume_cm3': np.nan,
                 'GT01_Volume_mm3': np.nan,
+                'GT01_Volume_cm3': np.nan,
                 'GT02_Volume_mm3': np.nan,
+                'GT02_Volume_cm3': np.nan,
                 'Selected_GT_Volume_mm3': np.nan,
+                'Selected_GT_Volume_cm3': np.nan,
                 'HD_mm': np.nan,
                 'HD95_mm': np.nan,
                 'Message': error_msg
@@ -831,9 +858,13 @@ def process_aira_vs_larger_gt(aira_files):
                 'GT_Selected': '',
                 'GT_File': '',
                 'AIRA_Volume_mm3': np.nan,
+                'AIRA_Volume_cm3': np.nan,
                 'GT01_Volume_mm3': np.nan,
+                'GT01_Volume_cm3': np.nan,
                 'GT02_Volume_mm3': np.nan,
+                'GT02_Volume_cm3': np.nan,
                 'Selected_GT_Volume_mm3': np.nan,
+                'Selected_GT_Volume_cm3': np.nan,
                 'HD_mm': np.nan,
                 'HD95_mm': np.nan,
                 'Message': error_msg
