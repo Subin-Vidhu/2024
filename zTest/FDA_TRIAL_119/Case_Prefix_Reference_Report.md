@@ -7,7 +7,7 @@
 
 ---
 
-## PART 0 — Master Mapping Table (All 119 Cases)
+*## PART 0 — Master Mapping Table (All 119 Cases)*
 
 > **How to read this table:**  
 > - **AIRA File** → the file in the AIRA masks directory  
